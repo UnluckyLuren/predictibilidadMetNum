@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>predictibilidad inversión</title>
+	<link rel="shortcut icon" href="./assets/imgs/dogeIcon.jpg" type="image/x-icon">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+	<link rel="stylesheet" href="./assets/css/stylesNavigation.css">
+	<link rel="stylesheet" href="./assets/css/styles.css">
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.2/TweenMax.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.0/jquery.waypoints.min.js"></script>
+
+</head>
+
+<body>
+
+	<div class="navigation">
+		<div class="outer">
+			<a href="#inicialGo"><i class="fa fa-arrow-circle-up" id="arrow" aria-hidden="true"></i></a>
+			<div class="inner">
+
+				<header id="inicialGo">
+					<div class="container-fluid clearfix">
+						<div class="row">
+							<i class="fa fa-bars nav-toggle" aria-hidden="true"></i>
+							<nav role="navigation">
+								<i class="fa fa-times nav-toggle" aria-hidden="true"></i>
+								<ul class="list-unstyled" id="nav">
+									<li>
+										<a class="nav-link" href="#intro"><span>Información</span></a>
+										<div class="underline"></div>
+									</li>
+									<li>
+										<a class="nav-link" href="#portfolio"><span>Proyecto</span></a>
+										<div class="underline"></div>
+									</li>
+								</ul>
+							</nav>
+						</div>
+						<h1 class="titanic naked">Proyecto</h1>
+					</div>
+				</header>
+
+				<main id="main">
+					<div id="intro" class="contInfo">
+						<h3>
+							Esta herramienta interactiva une la teoría matemática con la volatilidad del mundo de las criptomonedas. Al ingresar tu inversión, el sistema utiliza un escenario de mercado único e inicia el Método de Bisección, un algoritmo que busca de forma inteligente el cero de una función ($f(x) = 0$). En este programa la meta es encontrar el mes preciso en el que logras triplicar tu dinero.
+						</h3>
+					</div>
+				</main>
+
+				<section class="portfolio-sec">
+					<div class="container-fluid">
+						<div class="row">
+							<div class="col-xs-10 col-xs-offset-1">
+								<h2>Proyecto Final</h2>
+							</div>
+							<div class="col-xs-12">
+								<div>
+									<img class="imgDoge"
+										src="https://crypto-economy.com/es//wp-content/uploads/sites/4/2025/07/DOGECOIN-Price.png"
+										alt="weather_app" class="img-responsive" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+			</div>
+		</div>
+	</div>
+
+	<div id="portfolio"></div>
+	<div class="container">
+		<h2 id="main-title">Convergencia de Criptomonedas</h2>
+		<p>Selecciona una criptomoneda e ingresa tu inversión. El algoritmo matemático (Método de Bisección) calculará
+			el mes exacto en el que logras <strong>triplicar tu dinero</strong> basándose en rendimientos mensuales
+			estimados y mostrará cómo converge hacia la raíz ($f(x) = 0$)</p>
+
+		<div class="input-group">
+			<div class="input-field">
+				<label for="cryptoSelect">Elige la Criptomoneda:</label>
+				<select id="cryptoSelect" onchange="calcularYGraficar()">
+					<option value="btc">Bitcoin (BTC)</option>
+					<option value="eth">Ethereum (ETH)</option>
+					<option value="doge" selected>Dogecoin (DOGE)</option>
+					<option value="mana">Decentraland (MANA)</option>
+				</select>
+			</div>
+
+			<div class="input-field">
+				<label for="investment">Tu Inversión (Pesos Mexicanos):</label>
+				<input type="number" id="investment" value="1000" min="1">
+			</div>
+
+			<button id="calc-btn" onclick="calcularYGraficar()">Calcular Convergencia</button>
+		</div>
+
+		<div id="result">Presiona el botón para calcular...</div>
+
+		<div class="chart-container">
+			<canvas id="convergenciaChart"></canvas>
+		</div>
+	</div>
+
+	<script src="./assets/js/main.js"></script>
+	<script src="./assets/js/navigation.js"></script>
+
+</body>
+
+</html>
